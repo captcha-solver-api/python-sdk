@@ -8,6 +8,10 @@ All notable changes are documented here.
 
 - Friendly Captcha v1/v2 tasks with and without a proxy, including sync/async examples.
 
+### Fixed
+
+- Avoid rendering unsupported object representations in debug logs.
+
 ## [1.3.1] - 2026-11-26
 
 ### Documentation

@@ -32,13 +32,17 @@ def _sanitize(value: Any, key: str = "") -> Any:
         return {item_key: _sanitize(item, str(item_key)) for item_key, item in value.items()}
     if isinstance(value, (list, tuple)):
         return [_sanitize(item) for item in value]
-    if isinstance(value, str) and len(value) > 200:
-        return f"{value[:40]}...[{len(value)} chars]...{value[-40:]}"
-    return value
+    if isinstance(value, str):
+        if len(value) > 200:
+            return f"{value[:40]}...[{len(value)} chars]...{value[-40:]}"
+        return value
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+    return "[unsupported value]"
 
 
 def _json(value: Any) -> str:
-    return json.dumps(_sanitize(value), indent=2, ensure_ascii=False, default=repr)
+    return json.dumps(_sanitize(value), indent=2, ensure_ascii=False)
 
 
 def _timestamp() -> str:
