@@ -50,3 +50,36 @@ def test_nested_secrets_are_masked_without_mutating_the_payload():
         "public": "visible",
     }
     assert payload == original
+
+
+def test_request_key_does_not_reach_generic_serialization(monkeypatch):
+    from captcha_solver_api import _debug
+
+    captured = []
+
+    def render(value):
+        captured.append(value)
+        return json.dumps(value)
+
+    monkeypatch.setattr(_debug, "_json", render)
+    payload = {
+        "clientKey": "synthetic-secret",
+        "task": {"type": "FriendlyCaptchaTaskProxyless", "version": "v2"},
+        "taskId": 110,
+        "languagePool": "en",
+        "unsupportedField": "synthetic-secret",
+    }
+    original = copy.deepcopy(payload)
+
+    rendered = _debug._request_json(payload)
+
+    assert "synthetic-secret" not in rendered
+    assert captured == [
+        {
+            "clientKey": "[MASKED]",
+            "task": payload["task"],
+            "taskId": 110,
+            "languagePool": "en",
+        }
+    ]
+    assert payload == original

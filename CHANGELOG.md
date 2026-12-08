@@ -10,7 +10,7 @@ All notable changes are documented here.
 
 ### Fixed
 
-- Avoid rendering unsupported object representations in debug logs.
+- Remove API keys before formatting request logs and avoid unsupported object representations.
 
 ## [1.3.1] - 2026-11-26
 

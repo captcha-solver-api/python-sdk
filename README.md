@@ -742,6 +742,7 @@ API credentials, cookies, and proxy credentials are replaced with `[MASKED]`. Pr
 port remain visible. Base64 image fields are
 replaced with their character count, and other strings longer than 200 characters retain only
 their first and last 40 characters plus the original length. The SDK does not log HTTP headers.
+Unsupported non-JSON values are replaced with `[unsupported value]`.
 URLs and custom task fields can still contain application data, so review logs before sharing
 them publicly.
 

@@ -45,6 +45,18 @@ def _json(value: Any) -> str:
     return json.dumps(_sanitize(value), indent=2, ensure_ascii=False)
 
 
+def _request_json(payload: Dict[str, Any]) -> str:
+    """Render documented request fields without forwarding the API key."""
+    safe_payload: Dict[str, Any] = {"clientKey": "[MASKED]"}
+    if "task" in payload:
+        safe_payload["task"] = payload["task"]
+    if "taskId" in payload:
+        safe_payload["taskId"] = payload["taskId"]
+    if "languagePool" in payload:
+        safe_payload["languagePool"] = payload["languagePool"]
+    return _json(safe_payload)
+
+
 def _timestamp() -> str:
     now = datetime.now().astimezone()
     offset = now.strftime("%z")
@@ -137,7 +149,7 @@ class DebugLogger:
                 return
             self.emit(
                 f"{summary} ({elapsed_ms}ms)\n"
-                f"REQUEST (POST {url}):\n{_json(payload)}\n"
+                f"REQUEST (POST {url}):\n{_request_json(payload)}\n"
                 f"RESPONSE (HTTP {status} {reason}, {elapsed_ms}ms):\n{_json(data)}"
             )
         except Exception:
@@ -178,7 +190,7 @@ class DebugLogger:
                 response = f"RESPONSE (HTTP {status} {reason}, {elapsed_ms}ms):\n{_json(data)}"
             self.emit(
                 f"{label} -> failed: {detail} ({elapsed_ms}ms)\n"
-                f"REQUEST (POST {url}):\n{_json(payload)}\n{response}"
+                f"REQUEST (POST {url}):\n{_request_json(payload)}\n{response}"
             )
         except Exception:
             return
