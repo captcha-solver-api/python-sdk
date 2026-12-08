@@ -1065,3 +1065,119 @@ class TencentTask(BaseTask, ProxyMixin):
         self.proxyLogin = proxyLogin
         self.proxyPassword = proxyPassword
         self.captchaScript = captchaScript
+
+
+class FriendlyCaptchaTaskProxyless(BaseTask):
+    """Friendly Captcha v1 or v2 without proxy.
+
+    Args:
+        websiteURL: Required. Full URL of the page where the widget is located.
+        websiteKey: Required. Value of the widget's `data-sitekey` attribute.
+        version: Optional. `"v1"` (API default) or `"v2"`.
+        moduleScript: Optional. URL of the widget script with `type="module"`.
+        nomoduleScript: Optional. URL of the widget script with `nomodule`.
+
+    Returns (`solution` from `solve()`):
+        `token` -- the value to pass to the page's form or callback.
+
+    Example:
+        from captcha_solver_api.tasks import FriendlyCaptchaTaskProxyless
+
+        task = FriendlyCaptchaTaskProxyless(
+            websiteURL="https://example.com",
+            websiteKey="SITE_KEY",
+            version="v2",
+        )
+        solution = client.solve(task)
+        answer = solution["token"]
+
+    Note:
+        Optional arguments default to `None` and are omitted from the request.
+    """
+
+    type = "FriendlyCaptchaTaskProxyless"
+
+    def _validate_specific_fields(self) -> None:
+        if self.version is not None and self.version not in ("v1", "v2"):
+            raise ValidationError('Friendly Captcha version must be "v1" or "v2"')
+
+    def __init__(
+        self,
+        websiteURL: str,
+        websiteKey: str,
+        version: Optional[str] = None,
+        moduleScript: Optional[str] = None,
+        nomoduleScript: Optional[str] = None,
+    ) -> None:
+        self.websiteURL = websiteURL
+        self.websiteKey = websiteKey
+        self.version = version
+        self.moduleScript = moduleScript
+        self.nomoduleScript = nomoduleScript
+
+
+class FriendlyCaptchaTask(BaseTask, ProxyMixin):
+    """Friendly Captcha v1 or v2 solved through your own proxy.
+
+    Args:
+        websiteURL: Required. Full URL of the page where the widget is located.
+        websiteKey: Required. Value of the widget's `data-sitekey` attribute.
+        proxyType: Required. `"http"`, `"socks4"`, or `"socks5"`.
+        proxyAddress: Required. Proxy IP address or hostname.
+        proxyPort: Required. Proxy port.
+        proxyLogin: Optional. Proxy auth username, if required.
+        proxyPassword: Optional. Proxy auth password, if required.
+        version: Optional. `"v1"` (API default) or `"v2"`.
+        moduleScript: Optional. URL of the widget script with `type="module"`.
+        nomoduleScript: Optional. URL of the widget script with `nomodule`.
+
+    Returns (`solution` from `solve()`):
+        `token` -- the value to pass to the page's form or callback.
+
+    Example:
+        from captcha_solver_api.tasks import FriendlyCaptchaTask
+
+        task = FriendlyCaptchaTask(
+            websiteURL="https://example.com",
+            websiteKey="SITE_KEY",
+            proxyType="http",
+            proxyAddress="proxy.example.com",
+            proxyPort=8080,
+            version="v2",
+        )
+        solution = client.solve(task)
+        answer = solution["token"]
+
+    Note:
+        Optional arguments default to `None` and are omitted from the request.
+    """
+
+    type = "FriendlyCaptchaTask"
+
+    def _validate_specific_fields(self) -> None:
+        if self.version is not None and self.version not in ("v1", "v2"):
+            raise ValidationError('Friendly Captcha version must be "v1" or "v2"')
+
+    def __init__(
+        self,
+        websiteURL: str,
+        websiteKey: str,
+        proxyType: str,
+        proxyAddress: str,
+        proxyPort: int,
+        proxyLogin: Optional[str] = None,
+        proxyPassword: Optional[str] = None,
+        version: Optional[str] = None,
+        moduleScript: Optional[str] = None,
+        nomoduleScript: Optional[str] = None,
+    ) -> None:
+        self.websiteURL = websiteURL
+        self.websiteKey = websiteKey
+        self.proxyType = proxyType
+        self.proxyAddress = proxyAddress
+        self.proxyPort = proxyPort
+        self.proxyLogin = proxyLogin
+        self.proxyPassword = proxyPassword
+        self.version = version
+        self.moduleScript = moduleScript
+        self.nomoduleScript = nomoduleScript

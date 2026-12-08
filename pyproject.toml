@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "captcha-solver-api"
 dynamic = ["version"]
-description = "Official Python SDK for solving reCAPTCHA v2/v3, Cloudflare Turnstile, GeeTest v3/v4, Yandex SmartCaptcha, Tencent, and image/click captchas via the Captcha Solver API"
+description = "Official Python SDK for solving reCAPTCHA v2/v3, Cloudflare Turnstile, GeeTest v3/v4, Yandex SmartCaptcha, Tencent, Friendly Captcha v1/v2, and image/click captchas via the Captcha Solver API"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE.md"]
@@ -16,7 +16,7 @@ authors = [
 keywords = [
     "captcha", "captcha solver", "recaptcha", "recaptcha v2", "recaptcha v3",
     "cloudflare turnstile", "geetest", "geetest v4", "yandex smartcaptcha",
-    "tencent captcha", "image captcha", "coordinates", "click captcha", "api",
+    "tencent captcha", "friendly captcha", "image captcha", "coordinates", "click captcha", "api",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",

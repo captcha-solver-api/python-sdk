@@ -2,6 +2,12 @@
 
 All notable changes are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Friendly Captcha v1/v2 tasks with and without a proxy, including sync/async examples.
+
 ## [1.3.1] - 2026-11-26
 
 ### Documentation

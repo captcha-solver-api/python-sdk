@@ -14,7 +14,7 @@
 [![GitHub Release](https://img.shields.io/github/v/release/captcha-solver-api/python-sdk)](https://github.com/captcha-solver-api/python-sdk/releases)
 [![JavaScript SDK](https://img.shields.io/badge/also_available-JavaScript_SDK-f7df1e?logo=javascript&logoColor=black)](https://github.com/captcha-solver-api/javascript-sdk)
 
-Official Python SDK for the Captcha Solver API. Solve reCAPTCHA v2/v3, Cloudflare Turnstile, GeeTest, Yandex SmartCaptcha, Tencent, and image/click captchas with a single method call -- sync or async.
+Official Python SDK for the Captcha Solver API. Solve reCAPTCHA v2/v3, Cloudflare Turnstile, GeeTest, Yandex SmartCaptcha, Tencent, Friendly Captcha v1/v2, and image/click captchas with a single method call -- sync or async.
 
 Full API reference (all endpoints, error codes, captcha-type details): **https://captcha-solver.com/en/docs/captcha-types**
 
@@ -42,6 +42,7 @@ Full API reference (all endpoints, error codes, captcha-type details): **https:/
   - [Yandex SmartCaptcha](#yandex-smartcaptcha)
   - [Coordinates (click captcha)](#coordinates-click-captcha)
   - [Tencent](#tencent)
+  - [Friendly Captcha](#friendly-captcha)
 - [Advanced Usage](#advanced-usage)
   - [Check balance](#check-balance)
   - [Debug mode](#debug-mode)
@@ -166,6 +167,7 @@ on the target page.
 | Yandex SmartCaptcha Kaleidoscope | ✅ | - |
 | Coordinates (click captcha) | ✅ | - |
 | Tencent | ✅ | ✅ |
+| Friendly Captcha v1/v2 | ✅ | ✅ |
 
 A dash (`-`) means that this CAPTCHA type has no separate task class that accepts
 your own proxy; it does not indicate that solving the CAPTCHA is unsupported.
@@ -675,6 +677,41 @@ print(result["ticket"])
 
 With proxy, use `TencentTask` (same proxy fields as reCAPTCHA v2).
 
+### Friendly Captcha
+
+<sup>[API method description.](https://captcha-solver.com/en/docs/captcha-types#friendly-captcha)</sup>
+
+Use this method to solve Friendly Captcha v1 or v2 and obtain a token for the
+target page. Select the widget version with `version`.
+
+`FriendlyCaptchaTaskProxyless` / `FriendlyCaptchaTask`.
+
+| Parameter | Required | Description |
+|---|---|---|
+| `websiteURL` | yes | Full URL of the page where the widget is located. |
+| `websiteKey` | yes | Value of the widget's `data-sitekey` attribute. |
+| `version` | no | `"v1"` (API default) or `"v2"`. |
+| `moduleScript` | no | URL of the widget script with `type="module"`. |
+| `nomoduleScript` | no | URL of the widget script with `nomodule`. |
+
+**Response:** `token` -- pass it to the target page's form or callback.
+
+```python
+from captcha_solver_api import CaptchaClient
+from captcha_solver_api.tasks import FriendlyCaptchaTaskProxyless
+client = CaptchaClient("your_api_key")
+
+task = FriendlyCaptchaTaskProxyless(
+    websiteURL="https://example.com/login",
+    websiteKey="YOUR_WEBSITE_KEY",
+    version="v2",
+)
+result = client.solve(task)
+print(result["token"])
+```
+
+With proxy, use `FriendlyCaptchaTask` (same proxy fields as reCAPTCHA v2).
+
 ## Advanced Usage
 
 ### Check balance
@@ -856,7 +893,7 @@ sync/async example list, setup steps, expected results, and placeholder guidance
   [examples/assets](https://github.com/captcha-solver-api/python-sdk/tree/main/examples/assets), no target page needed.
   `python-dotenv` is optional: install it only if you want the scripts to load a `.env` file.
 - **Token captchas** (`recaptcha_v2_*.py`, `recaptcha_v2_enterprise_*.py`, `recaptcha_v3.py`,
-  `turnstile_*.py`, `yandex_smartcaptcha_*.py`, `geetest_v4_*.py`, `tencent_*.py`) use
+  `turnstile_*.py`, `yandex_smartcaptcha_*.py`, `geetest_v4_*.py`, `tencent_*.py`, `friendly_captcha_*.py`) use
   placeholder values (`https://example.com/...`, `YOUR_WEBSITE_KEY`, `YOUR_APP_ID`,
   `YOUR_CAPTCHA_ID`) -- replace these with the real values from your own target
   page before running.
@@ -880,7 +917,6 @@ python examples/sync/yandex_smartcaptcha_image.py
 python examples/sync/yandex_smartcaptcha_kaleidoscope.py
 ```
 
-Live checks with real parameters have exercised all supported task types.
 Individual tasks may return `ERROR_CAPTCHA_UNSOLVABLE` or exceed the client's
 polling timeout. A `ready` response confirms that the service returned a
 solution; the target website must still accept the token with the matching
