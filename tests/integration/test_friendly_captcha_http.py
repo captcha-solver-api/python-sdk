@@ -27,7 +27,8 @@ def real_log_handlers(monkeypatch):
     # Existing debug tests replace shared logger.handle with mocks.
     for name in ("CaptchaClient", "AsyncCaptchaClient"):
         logger = logging.getLogger(f"captcha_solver_api.{name}")
-        monkeypatch.setattr(logger, "handle", logging.Logger.handle.__get__(logger, logging.Logger))
+        if "handle" in vars(logger):
+            monkeypatch.delattr(logger, "handle")
 
 
 def prepare_server(api_server, failure):
