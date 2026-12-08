@@ -695,6 +695,8 @@ target page. Select the widget version with `version`.
 | `nomoduleScript` | no | URL of the widget script with `nomodule`. |
 
 **Response:** `token` -- pass it to the target page's form or callback.
+Before opening the target page, block its widget script or SDK initialization;
+see [token usage](https://captcha-solver.com/en/docs/token-usage#friendly-captcha).
 
 ```python
 from captcha_solver_api import CaptchaClient

@@ -13,6 +13,7 @@ Prerequisites:
     Set the CAPTCHA_API_KEY environment variable.
     Replace websiteURL and websiteKey with values from your target page.
     Match version to the widget; pass moduleScript/nomoduleScript only if needed.
+    Before opening the target page, block its widget script or SDK initialization.
 """
 
 import os
