@@ -4,6 +4,8 @@ All notable changes are documented here.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-10
+
 ### Added
 
 - Friendly Captcha v1/v2 tasks with and without a proxy, independently optional module/nomodule script URLs, and matching sync/async examples.
@@ -12,6 +14,8 @@ All notable changes are documented here.
 
 - Remove API keys before formatting request logs and avoid unsupported object representations.
 - Keep release notes and the changelog aligned when publishing changes from Unreleased.
+
+[Full diff](https://github.com/captcha-solver-api/python-sdk/compare/v1.3.1...v1.4.0)
 
 ## [1.3.1] - 2026-11-26
 
