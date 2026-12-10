@@ -70,21 +70,26 @@ Publishing to PyPI is done by `.github/workflows/publish.yml` using Trusted Publ
 
 1. Bump `__version__` in `captcha_solver_api/_version.py`. This is the only place:
    `pyproject.toml`, `captcha_solver_api.__version__` and the `X-SDK` request header read it from there.
-2. Commit and push to `main`, wait for the Tests workflow to pass.
-3. Tag and push:
+   Use a minor version for a new backwards-compatible task type.
+2. Describe the release in `CHANGELOG.md` under `Unreleased`. The publishing workflow moves
+   these notes to a dated version section and uses them as the GitHub release notes.
+3. Prepare these changes in the feature PR, wait for the full CI matrix, and merge into
+   `main`. Run the local tests and package checks above before pushing.
+4. Dry-run the release: Actions → Publish to PyPI → Run workflow. Select the feature branch
+   while reviewing, or `main` after merging. Manual runs test and build only; publishing,
+   release creation and changelog updates require a version tag.
+5. After the merged commit passes CI, tag that commit and push the tag:
 
    ```bash
-   git tag v1.2.0
-   git push origin v1.2.0
+   release_version=$(python -c "from captcha_solver_api import __version__; print(__version__)")
+   git tag "v$release_version"
+   git push origin "v$release_version"
    ```
 
-4. The workflow runs tests, verifies that the tag matches `captcha_solver_api/_version.py`, builds and
+6. The workflow runs tests, verifies that the tag matches `captcha_solver_api/_version.py`, builds and
    uploads to PyPI (GitHub environment `pypi`).
 
 A PyPI version cannot be re-uploaded. If a release is broken, publish a new patch version.
-
-To dry-run without publishing: Actions → Publish to PyPI → Run workflow. Manual runs
-test and build only.
 
 ### One-time PyPI setup
 
