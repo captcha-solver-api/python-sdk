@@ -70,6 +70,7 @@ script demonstrates exactly one task variant.
 | Yandex SmartCaptcha Kaleidoscope | [yandex_smartcaptcha_kaleidoscope.py](sync/yandex_smartcaptcha_kaleidoscope.py) | [yandex_smartcaptcha_kaleidoscope.py](async/yandex_smartcaptcha_kaleidoscope.py) | `str` slider-arrow click count |
 | Coordinates / click captcha | [coordinates.py](sync/coordinates.py) | [coordinates.py](async/coordinates.py) | `coordinates` |
 | Tencent (proxyless / proxy) | [proxyless](sync/tencent_proxyless.py) / [proxy](sync/tencent_proxy.py) | [proxyless](async/tencent_proxyless.py) / [proxy](async/tencent_proxy.py) | `appid`, `ret`, `ticket`, `randstr` |
+| Friendly Captcha v1/v2 (proxyless / proxy) | [proxyless](sync/friendly_captcha_proxyless.py) / [proxy](sync/friendly_captcha_proxy.py) | [proxyless](async/friendly_captcha_proxyless.py) / [proxy](async/friendly_captcha_proxy.py) | `token` |
 
 ## Running an example
 

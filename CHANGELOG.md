@@ -2,6 +2,17 @@
 
 All notable changes are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Friendly Captcha v1/v2 tasks with and without a proxy, independently optional module/nomodule script URLs, and matching sync/async examples.
+
+### Fixed
+
+- Remove API keys before formatting request logs and avoid unsupported object representations.
+- Keep release notes and the changelog aligned when publishing changes from Unreleased.
+
 ## [1.3.1] - 2026-11-26
 
 ### Documentation
